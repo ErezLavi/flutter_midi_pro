@@ -47,7 +47,8 @@ class MidiPro {
   Future<int> loadSoundfontFile(
       {required String filePath, int bank = 0, int program = 0}) async {
     final tempDir = await _ensureTempDirectory();
-    final tempFile = File('${tempDir.path}/${filePath.split('/').last}');
+    final fileName = filePath.split(RegExp(r'[\\/]')).last;
+    final tempFile = File('${tempDir.path}${Platform.pathSeparator}$fileName');
     if (!tempFile.existsSync()) {
       final file = File(filePath);
       await file.copy(tempFile.path);
